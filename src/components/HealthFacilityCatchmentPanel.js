@@ -8,6 +8,7 @@ import { fetchLocations, clearLocations } from "../actions";
 import { withModulesManager, FormPanel, NumberInput } from "@openimis/fe-core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
 import _ from "lodash";
+import { getLocationTypes } from "../constants";
 
 const styles = (theme) => ({
   item: theme.paper.item,
@@ -45,7 +46,7 @@ class HealthFacilityCatchmentPanel extends FormPanel {
 
   constructor(props) {
     super(props);
-    this.locationTypes = props.modulesManager.getConf("fe-location", "Location.types", ["R", "D", "W", "V"]);
+    this.locationTypes = getLocationTypes(props.modulesManager);
   }
 
   componentDidMount() {

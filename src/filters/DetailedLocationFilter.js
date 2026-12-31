@@ -9,7 +9,7 @@ import { withModulesManager, ControlledField, PublishedComponent } from "@openim
 import { selectLocation } from "../actions";
 import CoarseLocationFilter from "./CoarseLocationFilter";
 
-import { DEFAULT_LOCATION_TYPES } from "../constants";
+import { getLocationTypes } from "../constants";
 
 const styles = (theme) => ({
   dialogTitle: theme.dialog.title,
@@ -30,7 +30,7 @@ class DetailedLocationFilter extends Component {
 
   constructor(props) {
     super(props);
-    this.locationTypes = props.modulesManager.getConf("fe-location", "Location.types", DEFAULT_LOCATION_TYPES);
+    this.locationTypes = getLocationTypes(props.modulesManager);
   }
 
   _filterValue = (k) => {

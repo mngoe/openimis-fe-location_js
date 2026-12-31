@@ -11,6 +11,7 @@ import {
 } from "@openimis/fe-core";
 
 import { LOCATION_SUMMARY_PROJECTION, nestParentsProjections } from "./utils";
+import { getLocationTypes } from "./constants";
 
 function _entityAndFilters(entity, filters) {
   return `${entity}${!!filters && filters.length ? `(${filters.join(",")})` : ""}`;
@@ -181,7 +182,7 @@ export function fetchLocations(levels, type, parent) {
 }
 
 export function fetchLocationsStr(mm, level, regions = null, districts = null, parent, str, first) {
-  const types = mm.getConf("fe-location", "Location.types", ["R", "D", "W", "V"]);
+  const types = getLocationTypes(mm);
   let filters = [`type: "${types[level]}"`, `str: "${str}"`, first && `first: '${first}'`].filter(Boolean);
   if (Boolean(parent)) {
     filters.push(`parent_Uuid: "${parent.uuid}"`);
@@ -212,7 +213,7 @@ export function fetchParentLocationsStr(
   regions = null,
   districts = null,
 ) {
-  const types = modulesManager.getConf("fe-location", "Location.types", ["R", "D", "W", "V"]);
+  const types = getLocationTypes(modulesManager);
   const filters = [`type: "${types[level]}"`, `str: "${searchString}"`, first && `first: ${first}`].filter(Boolean);
   if (parentUuids) {
     filters.push(`parent_Uuid_In: ["${parentUuids.join('", "')}"]`);
@@ -392,7 +393,7 @@ export function fetchAllRegions() {
 }
 
 export function fetchAvailableLocations(mm, level) {
-  const types = mm.getConf("fe-location", "Location.types", ["R", "D", "W", "V"]);
+  const types = getLocationTypes(mm);
   let filters = [`type: "${types[level]}"`];
 
   let projection = ["id", "uuid", "type", "code", "name", nestParentsProjections(level)];
