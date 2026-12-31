@@ -19,7 +19,7 @@ import {
   formatMessage
 } from "@openimis/fe-core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
-import { RIGHT_REGION_LOCATION_ADD } from "../constants";
+import { RIGHT_REGION_LOCATION_ADD, getLocationTypes } from "../constants";
 import _ from "lodash";
 
 const styles = (theme) => ({
@@ -51,7 +51,7 @@ class LocationsPage extends Component {
 
   constructor(props) {
     super(props);
-    this.locationTypes = props.modulesManager.getConf("fe-location", "Location.types", ["R", "D", "W", "V"]);
+    this.locationTypes = getLocationTypes(props.modulesManager);
   }
 
   componentDidMount() {

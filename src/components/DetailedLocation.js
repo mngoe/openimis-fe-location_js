@@ -7,7 +7,7 @@ import _ from "lodash";
 import { Grid } from "@material-ui/core";
 import { withModulesManager, ControlledField, PublishedComponent } from "@openimis/fe-core";
 import { selectLocation } from "../actions";
-import { DEFAULT_LOCATION_TYPES } from "../constants";
+import { getLocationTypes } from "../constants";
 import CoarseLocation from "./CoarseLocation";
 
 const styles = (theme) => ({
@@ -27,7 +27,7 @@ class DetailedLocation extends Component {
 
   constructor(props) {
     super(props);
-    this.locationTypes = props.modulesManager.getConf("fe-location", "Location.types", DEFAULT_LOCATION_TYPES);
+    this.locationTypes = getLocationTypes(props.modulesManager);
   }
 
   computeState = () => {

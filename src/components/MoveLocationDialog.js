@@ -18,6 +18,7 @@ import {
 } from "@material-ui/core";
 import { formatMessage, withModulesManager, TextInput } from "@openimis/fe-core";
 import { fetchLocations, clearLocations } from "../actions";
+import { getLocationTypes } from "../constants";
 
 class MoveLocationDialog extends Component {
   state = {
@@ -29,7 +30,7 @@ class MoveLocationDialog extends Component {
 
   constructor(props) {
     super(props);
-    this.locationTypes = props.modulesManager.getConf("fe-location", "Location.types", ["R", "D", "W", "V"]);
+    this.locationTypes = getLocationTypes(props.modulesManager);
   }
 
   keysFunction = (event) => {
